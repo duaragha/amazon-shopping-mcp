@@ -236,7 +236,11 @@ async def check_captcha(page: Page) -> str | None:
 # MCP server
 # ---------------------------------------------------------------------------
 
-mcp = FastMCP("amazon-shopping")
+mcp = FastMCP(
+    "amazon-shopping",
+    host=os.environ.get("AMAZON_HOST", "127.0.0.1"),
+    port=int(os.environ.get("AMAZON_PORT", "8000")),
+)
 
 
 @mcp.tool()
@@ -1803,7 +1807,7 @@ async def amazon_subscribe(
 
 
 def main():
-    mcp.run(transport="stdio")
+    mcp.run(transport=os.environ.get("AMAZON_TRANSPORT", "stdio"))
 
 
 if __name__ == "__main__":
